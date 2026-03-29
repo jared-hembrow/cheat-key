@@ -1,14 +1,28 @@
 use std::fs;
 use std::path::PathBuf;
 use tauri::Manager;
+use tauri_plugin_store::StoreExt;
 
-/// Returns the cheatsheet directory path (~Documents/cheat-key/).
-fn cheatsheet_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+/// Returns the default cheatsheet directory path (~Documents/cheat-key/).
+fn default_cheatsheet_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     let document_dir = app
         .path()
         .document_dir()
         .map_err(|e| format!("Failed to resolve documents directory: {e}"))?;
     Ok(document_dir.join("cheat-key"))
+}
+
+/// Returns the effective cheatsheet directory, checking the store for a custom path.
+fn cheatsheet_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    if let Ok(store) = app.store("settings.json") {
+        if let Some(custom) = store.get("cheatsheetDir").and_then(|v| v.as_str().map(|s| s.to_string())) {
+            let path = PathBuf::from(&custom);
+            if path.is_dir() {
+                return Ok(path);
+            }
+        }
+    }
+    default_cheatsheet_dir(app)
 }
 
 const WELCOME_CHEATSHEET: &str = include_str!("welcome.md");

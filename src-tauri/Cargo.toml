@@ -26,3 +26,5 @@ tauri-plugin-log = "2"
 tauri-plugin-global-shortcut = "2.3.1"
 notify = { version = "7", features = ["macos_fsevent"] }
 notify-debouncer-mini = "0.5"
+tauri-plugin-store = "2"
+tauri-plugin-dialog = "2"

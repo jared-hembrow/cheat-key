@@ -230,3 +230,195 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Settings panel */
+.settings-panel {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.settings-header h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.settings-close {
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.settings-close:hover {
+  color: var(--text-h);
+  background: var(--bg-surface);
+}
+
+.settings-loading {
+  color: var(--text);
+}
+
+.settings-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 6px;
+}
+
+.settings-section {
+  margin-bottom: 20px;
+}
+
+.settings-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+  margin-bottom: 6px;
+}
+
+.settings-hint {
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.settings-hotkey-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-hotkey-display {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 13px;
+  min-width: 160px;
+  text-align: center;
+}
+
+.settings-hotkey-display.recording {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.settings-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-h);
+  font-size: 13px;
+}
+
+.settings-btn:hover {
+  border-color: var(--accent-border);
+}
+
+.settings-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.settings-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.settings-btn--primary:hover {
+  opacity: 0.9;
+  border-color: var(--accent);
+}
+
+.settings-dir-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.settings-dir-path {
+  font-size: 12px;
+  word-break: break-all;
+  display: block;
+}
+
+.settings-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.settings-dir-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-theme-row {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.settings-theme-btn {
+  padding: 6px 16px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.settings-theme-btn:last-child {
+  border-right: none;
+}
+
+.settings-theme-btn:hover {
+  color: var(--text-h);
+}
+
+.settings-theme-btn.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+/* Settings gear button in header */
+.settings-toggle {
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 16px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  margin-left: auto;
+  line-height: 1;
+}
+
+.settings-toggle:hover {
+  color: var(--text-h);
+  background: var(--bg);
+}
