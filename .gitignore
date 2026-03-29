@@ -20,10 +20,9 @@ dist/
 package-lock.json.bak
 
 # Tauri v2
-apps/app/src-tauri/target/
-apps/app/src-tauri/gen/
-apps/app/src-tauri/Cargo.lock
-apps/app/src-tauri/binaries/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
 *.app
 *.dmg
 *.msi
@@ -89,7 +88,8 @@ pnpm-debug.log*
 # Claude
 .claude/
 .notes/
-.odm/
+.odm/*
+!.odm/change_log.md
 
 # Stitch generated assets
 .stitch/designs/
