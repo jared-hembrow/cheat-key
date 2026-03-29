@@ -11,13 +11,36 @@ fn cheatsheet_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     Ok(document_dir.join("cheat-key"))
 }
 
+const WELCOME_CHEATSHEET: &str = include_str!("welcome.md");
+
 /// Ensures the cheatsheet directory exists, creating it if necessary.
+/// Seeds a welcome cheatsheet if the directory is empty.
 fn ensure_cheatsheet_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     let dir = cheatsheet_dir(app)?;
-    if !dir.exists() {
+    let created = !dir.exists();
+    if created {
         fs::create_dir_all(&dir)
             .map_err(|e| format!("Failed to create cheatsheet directory: {e}"))?;
     }
+
+    // Seed welcome cheatsheet if the directory has no .md files
+    let has_md = fs::read_dir(&dir)
+        .ok()
+        .map(|entries| {
+            entries.filter_map(|e| e.ok()).any(|e| {
+                e.path()
+                    .extension()
+                    .and_then(|ext| ext.to_str())
+                    == Some("md")
+            })
+        })
+        .unwrap_or(false);
+
+    if !has_md {
+        let welcome_path = dir.join("Welcome.md");
+        let _ = fs::write(&welcome_path, WELCOME_CHEATSHEET);
+    }
+
     Ok(dir)
 }
 
