@@ -11,6 +11,7 @@ import {
   readCheatsheet,
   getCheatsheetDir,
 } from "../api/cheatsheets";
+import { listen } from "@tauri-apps/api/event";
 
 interface CheatsheetState {
   sheets: string[];
@@ -35,7 +36,10 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
 
   const contentCache = useState(() => new Map<string, string>())[0];
 
-  const loadSheets = useCallback(async () => {
+  const loadSheets = useCallback(async (clearCache = false) => {
+    if (clearCache) {
+      contentCache.clear();
+    }
     setLoading(true);
     setError(null);
     try {
@@ -60,7 +64,7 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [contentCache]);
 
   const setActiveSheet = useCallback(
     async (name: string) => {
@@ -94,6 +98,16 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
     loadSheets();
   }, [loadSheets]);
 
+  // Listen for filesystem changes and refresh with cache cleared
+  useEffect(() => {
+    const unlisten = listen("cheatsheet-files-changed", () => {
+      loadSheets(true);
+    });
+    return () => {
+      unlisten.then((fn) => fn());
+    };
+  }, [loadSheets]);
+
   return (
     <CheatsheetContext.Provider
       value={{
@@ -104,7 +118,7 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
         loading,
         error,
         setActiveSheet,
-        refresh: loadSheets,
+        refresh: () => loadSheets(true),
       }}
     >
       {children}

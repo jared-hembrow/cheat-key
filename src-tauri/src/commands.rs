@@ -44,6 +44,11 @@ fn ensure_cheatsheet_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     Ok(dir)
 }
 
+/// Returns the cheatsheet directory path for internal use (non-command).
+pub fn get_cheatsheet_dir_path(app: &tauri::AppHandle) -> Result<std::path::PathBuf, String> {
+    ensure_cheatsheet_dir(app)
+}
+
 #[tauri::command]
 pub fn get_cheatsheet_dir(app: tauri::AppHandle) -> Result<String, String> {
     let dir = ensure_cheatsheet_dir(&app)?;

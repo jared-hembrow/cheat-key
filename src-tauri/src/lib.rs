@@ -1,4 +1,5 @@
 mod commands;
+mod watcher;
 
 use tauri::{Emitter, Manager};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};
@@ -39,6 +40,12 @@ pub fn run() {
         log::error!("Failed to register global shortcut: {e}");
         e
       })?;
+
+      // Start filesystem watcher on the cheatsheet directory
+      let handle = app.handle().clone();
+      if let Ok(dir) = commands::get_cheatsheet_dir_path(&handle) {
+        watcher::start_watcher(handle, dir);
+      }
 
       Ok(())
     })
