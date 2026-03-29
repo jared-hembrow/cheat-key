@@ -1,0 +1,219 @@
+/* Markdown rendered content */
+.cheatsheet-viewer h1,
+.cheatsheet-viewer h2,
+.cheatsheet-viewer h3,
+.cheatsheet-viewer h4,
+.cheatsheet-viewer h5,
+.cheatsheet-viewer h6 {
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.cheatsheet-viewer h1:first-child,
+.cheatsheet-viewer h2:first-child,
+.cheatsheet-viewer h3:first-child {
+  margin-top: 0;
+}
+
+.cheatsheet-viewer h1 { font-size: 1.5em; }
+.cheatsheet-viewer h2 { font-size: 1.25em; }
+.cheatsheet-viewer h3 { font-size: 1.1em; }
+.cheatsheet-viewer h4 { font-size: 1em; }
+
+.cheatsheet-viewer p {
+  margin: 0.6em 0;
+  line-height: 1.6;
+}
+
+.cheatsheet-viewer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cheatsheet-viewer a:hover {
+  text-decoration: underline;
+}
+
+.cheatsheet-viewer ul,
+.cheatsheet-viewer ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+.cheatsheet-viewer li {
+  margin: 0.25em 0;
+  line-height: 1.5;
+}
+
+.cheatsheet-viewer li > ul,
+.cheatsheet-viewer li > ol {
+  margin: 0.15em 0;
+}
+
+/* Task lists (GFM) */
+.cheatsheet-viewer li:has(> input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -1.5em;
+}
+
+.cheatsheet-viewer input[type="checkbox"] {
+  margin-right: 0.4em;
+  accent-color: var(--accent);
+}
+
+/* Inline code */
+.cheatsheet-viewer code {
+  font-family: var(--mono);
+  font-size: 0.87em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+/* Fenced code blocks */
+.cheatsheet-viewer pre {
+  margin: 0.75em 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--code-bg);
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+.cheatsheet-viewer pre code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  color: inherit;
+}
+
+/* Blockquotes */
+.cheatsheet-viewer blockquote {
+  margin: 0.75em 0;
+  padding: 0.5em 1em;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--text);
+  border-radius: 0 4px 4px 0;
+}
+
+.cheatsheet-viewer blockquote p {
+  margin: 0.3em 0;
+}
+
+/* Horizontal rules */
+.cheatsheet-viewer hr {
+  margin: 1.5em 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* Tables (GFM) */
+.cheatsheet-viewer table {
+  width: 100%;
+  margin: 0.75em 0;
+  border-collapse: collapse;
+  font-size: 0.93em;
+}
+
+.cheatsheet-viewer th,
+.cheatsheet-viewer td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.cheatsheet-viewer th {
+  background: var(--bg-surface);
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.cheatsheet-viewer tr:nth-child(even) {
+  background: var(--bg-surface);
+}
+
+/* Strikethrough (GFM) */
+.cheatsheet-viewer del {
+  color: var(--text);
+  opacity: 0.6;
+}
+
+/* Images */
+.cheatsheet-viewer img {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+/* Syntax highlighting - highlight.js theme overrides */
+.cheatsheet-viewer pre .hljs {
+  background: transparent;
+  color: var(--text-h);
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in { color: #c084fc; }
+
+.hljs-string,
+.hljs-attr { color: #86efac; }
+
+.hljs-number,
+.hljs-literal { color: #fbbf24; }
+
+.hljs-comment,
+.hljs-quote { color: #6b7280; font-style: italic; }
+
+.hljs-function .hljs-title,
+.hljs-title.function_ { color: #60a5fa; }
+
+.hljs-type,
+.hljs-title.class_ { color: #f9a8d4; }
+
+.hljs-variable,
+.hljs-template-variable { color: #fb923c; }
+
+.hljs-meta { color: #94a3b8; }
+
+.hljs-tag { color: #f472b6; }
+
+.hljs-name { color: #f472b6; }
+
+.hljs-attribute { color: #c084fc; }
+
+.hljs-symbol,
+.hljs-bullet { color: #86efac; }
+
+.hljs-addition { color: #86efac; background: rgba(134, 239, 172, 0.1); }
+
+.hljs-deletion { color: #fca5a5; background: rgba(252, 165, 165, 0.1); }
+
+@media (prefers-color-scheme: light) {
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-built_in { color: #9333ea; }
+
+  .hljs-string,
+  .hljs-attr { color: #16a34a; }
+
+  .hljs-number,
+  .hljs-literal { color: #d97706; }
+
+  .hljs-comment,
+  .hljs-quote { color: #9ca3af; }
+
+  .hljs-function .hljs-title,
+  .hljs-title.function_ { color: #2563eb; }
+
+  .hljs-type,
+  .hljs-title.class_ { color: #db2777; }
+
+  .hljs-variable,
+  .hljs-template-variable { color: #ea580c; }
+
+  .hljs-tag { color: #e11d48; }
+  .hljs-name { color: #e11d48; }
+  .hljs-attribute { color: #9333ea; }
+}

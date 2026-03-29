@@ -3,7 +3,9 @@ import { ErrorMessage } from './components/ErrorMessage'
 import { EmptyState } from './components/EmptyState'
 import { Loading } from './components/Loading'
 import { TabBar } from './components/TabBar'
+import { CheatsheetViewer } from './components/CheatsheetViewer'
 import './App.css'
+import './styles/markdown.css'
 
 function AppContent() {
   const { sheets, activeSheet, activeContent, loading, error, refresh, setActiveSheet } = useCheatsheets()
@@ -23,9 +25,9 @@ function AppContent() {
   return (
     <>
       <TabBar sheets={sheets} activeSheet={activeSheet} onSelect={setActiveSheet} />
-      <div className="app-content">
-        {activeContent && <pre style={{ whiteSpace: 'pre-wrap' }}>{activeContent}</pre>}
-      </div>
+      {activeContent && activeSheet && (
+        <CheatsheetViewer content={activeContent} activeSheet={activeSheet} />
+      )}
     </>
   )
 }
