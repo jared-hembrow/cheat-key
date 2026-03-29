@@ -1,10 +1,12 @@
+import { memo } from 'react'
+
 interface TabProps {
   name: string
   active: boolean
   onClick: () => void
 }
 
-export function Tab({ name, active, onClick }: TabProps) {
+export const Tab = memo(function Tab({ name, active, onClick }: TabProps) {
   const label = name.replace(/\.md$/i, '')
 
   return (
@@ -18,4 +20,4 @@ export function Tab({ name, active, onClick }: TabProps) {
       <span className="tab-label">{label}</span>
     </button>
   )
-}
+})

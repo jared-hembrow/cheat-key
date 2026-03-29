@@ -35,6 +35,7 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
 
   const contentCache = useState(() => new Map<string, string>())[0];
+  const MAX_CACHE = 20;
 
   const loadSheets = useCallback(async (clearCache = false) => {
     if (clearCache) {
@@ -77,6 +78,10 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
       try {
         setError(null);
         const content = await readCheatsheet(name);
+        if (contentCache.size >= MAX_CACHE) {
+          const oldest = contentCache.keys().next().value;
+          if (oldest !== undefined) contentCache.delete(oldest);
+        }
         contentCache.set(name, content);
         setActiveContent(content);
       } catch (e) {

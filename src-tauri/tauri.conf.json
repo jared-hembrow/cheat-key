@@ -35,6 +35,17 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "category": "DeveloperTool",
+    "shortDescription": "A lightweight desktop cheatsheet viewer",
+    "longDescription": "Cheat Key is a quick-reference cheatsheet viewer triggered by a global hotkey. It renders user-managed markdown cheatsheets with syntax highlighting, tabbed navigation, and live filesystem watching.",
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    }
   }
 }

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6C5CE7"/>
+      <stop offset="100%" style="stop-color:#a855f7"/>
+    </linearGradient>
+    <linearGradient id="key" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#E8E0FF"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect x="16" y="16" width="480" height="480" rx="96" ry="96" fill="url(#bg)"/>
+  <!-- Key head (circle with cutout) -->
+  <circle cx="200" cy="200" r="80" fill="none" stroke="url(#key)" stroke-width="28"/>
+  <circle cx="200" cy="200" r="40" fill="url(#bg)"/>
+  <!-- Key shaft -->
+  <rect x="260" y="186" width="160" height="28" rx="14" fill="url(#key)"/>
+  <!-- Key teeth -->
+  <rect x="360" y="214" width="28" height="40" rx="6" fill="url(#key)"/>
+  <rect x="400" y="214" width="28" height="56" rx="6" fill="url(#key)"/>
+  <!-- Code brackets below -->
+  <text x="140" y="390" font-family="monospace" font-size="80" font-weight="bold" fill="#FFFFFF" opacity="0.9">&lt;/&gt;</text>
+</svg>
