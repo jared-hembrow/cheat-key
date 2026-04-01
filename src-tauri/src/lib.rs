@@ -129,10 +129,14 @@ pub fn run() {
                 .with_handler(|app, _shortcut, event| {
                     if event.state() == tauri_plugin_global_shortcut::ShortcutState::Pressed {
                         if let Some(window) = app.get_webview_window("main") {
-                            if window.is_visible().unwrap_or(false) {
+                            if window.is_visible().unwrap_or(false)
+                                && window.is_focused().unwrap_or(false)
+                            {
+                                // Window is visible and focused — hide it
                                 let _ = window.hide();
                                 let _ = window.emit("window-visibility", false);
                             } else {
+                                // Window is hidden or not focused — show and bring to front
                                 let _ = window.show();
                                 let _ = window.set_focus();
                                 let _ = window.emit("window-visibility", true);
