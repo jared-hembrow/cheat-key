@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-04-02
+
+- **build(scripts):** Add build script that runs `pnpm tauri build` and optionally copies the artifact to a destination directory
+
 ## 2026-03-29
 
 - **feat(polish-distribution):** Add custom branded app icons, keyboard navigation (arrow keys, number keys, Escape), cross-cheatsheet search overlay (Cmd+K), React.memo/useMemo performance optimizations with LRU cache, production bundle config with release profile, and ErrorBoundary crash resilience
