@@ -1,10 +1,11 @@
-import { useState, useCallback, useEffect } from 'react'
-import { CheatsheetProvider, useCheatsheets } from './context/CheatsheetContext'
+import { useState, useCallback, useEffect, useMemo } from 'react'
+import { CheatsheetProvider, useCheatsheets, INDEX_TAB } from './context/CheatsheetContext'
 import { ErrorMessage } from './components/ErrorMessage'
 import { EmptyState } from './components/EmptyState'
 import { Loading } from './components/Loading'
 import { TabBar } from './components/TabBar'
 import { CheatsheetViewer } from './components/CheatsheetViewer'
+import { IndexPage } from './components/IndexPage'
 import { SettingsPanel } from './components/SettingsPanel'
 import { SearchBar } from './components/SearchBar'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -21,6 +22,7 @@ function SettingsPanelWrapper({ onClose }: { onClose: () => void }) {
 
 function MainContent() {
   const { sheets, activeSheet, activeContent, loading, error, refresh, setActiveSheet } = useCheatsheets()
+  const allTabs = useMemo(() => [INDEX_TAB, ...sheets], [sheets])
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={refresh} />
@@ -28,9 +30,13 @@ function MainContent() {
 
   return (
     <>
-      <TabBar sheets={sheets} activeSheet={activeSheet} onSelect={setActiveSheet} />
-      {activeContent && activeSheet && (
-        <CheatsheetViewer content={activeContent} activeSheet={activeSheet} />
+      <TabBar sheets={allTabs} activeSheet={activeSheet} onSelect={setActiveSheet} />
+      {activeSheet === INDEX_TAB ? (
+        <IndexPage sheets={sheets} onSelect={setActiveSheet} />
+      ) : (
+        activeContent && activeSheet && (
+          <CheatsheetViewer content={activeContent} activeSheet={activeSheet} />
+        )
       )}
     </>
   )
@@ -40,11 +46,12 @@ function AppShell() {
   const [showSettings, setShowSettings] = useState(false)
   const [showSearch, setShowSearch] = useState(false)
   const { sheets, activeSheet, setActiveSheet } = useCheatsheets()
+  const allTabs = useMemo(() => [INDEX_TAB, ...sheets], [sheets])
 
   const toggleSettings = useCallback(() => setShowSettings((v) => !v), [])
 
   useKeyboardNav({
-    sheets,
+    sheets: allTabs,
     activeSheet,
     onSelect: setActiveSheet,
     onToggleSettings: toggleSettings,

@@ -13,6 +13,8 @@ import {
 } from "../api/cheatsheets";
 import { listen } from "@tauri-apps/api/event";
 
+export const INDEX_TAB = "__index__";
+
 interface CheatsheetState {
   sheets: string[];
   activeSheet: string | null;
@@ -53,8 +55,9 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
 
       if (files.length > 0) {
         setActiveSheetState((prev) => {
+          if (prev === INDEX_TAB) return prev;
           if (prev && files.includes(prev)) return prev;
-          return files[0];
+          return INDEX_TAB;
         });
       } else {
         setActiveSheetState(null);
@@ -69,6 +72,11 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
 
   const setActiveSheet = useCallback(
     async (name: string) => {
+      if (name === INDEX_TAB) {
+        setActiveSheetState(INDEX_TAB);
+        setActiveContent(null);
+        return;
+      }
       setActiveSheetState(name);
       const cached = contentCache.get(name);
       if (cached !== undefined) {
@@ -94,7 +102,7 @@ export function CheatsheetProvider({ children }: { children: ReactNode }) {
 
   // Load content when activeSheet changes via loadSheets
   useEffect(() => {
-    if (activeSheet) {
+    if (activeSheet && activeSheet !== INDEX_TAB) {
       setActiveSheet(activeSheet);
     }
   }, [activeSheet, setActiveSheet]);

@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { INDEX_TAB } from '../context/CheatsheetContext'
 
 interface TabProps {
   name: string
@@ -7,7 +8,7 @@ interface TabProps {
 }
 
 export const Tab = memo(function Tab({ name, active, onClick }: TabProps) {
-  const label = name.replace(/\.md$/i, '')
+  const label = name === INDEX_TAB ? 'Index' : name.replace(/\.md$/i, '')
 
   return (
     <button
